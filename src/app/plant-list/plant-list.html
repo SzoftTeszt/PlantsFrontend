@@ -1,0 +1,34 @@
+<div class="row">
+    @for(oszlop of oszlopok; track oszlop.key){
+        <div class="col">{{oszlop.text}}</div>
+    }
+    <div class="col">Műveletek</div>
+</div>
+
+{{ujNoveny|json}}
+
+<div class="row">
+    @for(oszlop of oszlopok; track oszlop.key){
+        <div class="col">            
+              <input [(ngModel)]="ujNoveny[oszlop.key]" [type]="oszlop.type" class="form-control">
+        </div>
+    }
+    <div class="col">
+        <button (click)="ujNovenyHozzaad()" type="button" class="btn btn-success">Hozzááad</button>
+    </div>
+</div>
+{{novenyek()|json}}
+
+@for(noveny of novenyek(); track noveny.id){
+    <div class="row my-1">
+        @for(oszlop of oszlopok; track oszlop.key){
+            <div class="col">            
+                <input [(ngModel)]="noveny[oszlop.key]" [type]="oszlop.type" class="form-control">
+            </div>
+        }
+        <div class="col">
+            <button (click)="novenyFrissit(noveny)" type="button" class="btn btn-success">Módosít</button>
+            <button (click)="novenyTorol(noveny)" type="button" class="btn btn-success ms-2">Töröl</button>
+        </div>
+    </div>
+}
